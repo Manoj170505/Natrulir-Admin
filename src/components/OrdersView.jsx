@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Search, ShoppingCart, CheckCircle2, XCircle, Clock, Truck, Eye, Trash2, Filter } from 'lucide-react';
+import React from 'react';
+import { Search, ShoppingCart, XCircle, Truck, Eye, Trash2 } from 'lucide-react';
 
 const STATUSES = ['All', 'Pending', 'Processing', 'Order Picked', 'Denied', 'Delivered'];
 
@@ -17,54 +17,54 @@ export default function OrdersView({
   const getStatusBadge = (status) => {
     switch (status) {
       case 'Order Picked':
-        return 'bg-blue-100 text-blue-800 border-blue-200';
+        return 'bg-[#3e8914] text-white border-[#3e8914]';
       case 'Denied':
-        return 'bg-rose-100 text-rose-800 border-rose-200';
+        return 'bg-white text-neutral-400 border-neutral-300 line-through';
       case 'Delivered':
-        return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+        return 'bg-[#181c18] text-white border-[#181c18]';
       case 'Processing':
-        return 'bg-amber-100 text-amber-800 border-amber-200';
+        return 'bg-neutral-100 text-[#181c18] border-neutral-300';
       default:
-        return 'bg-stone-200 text-stone-800 border-stone-300';
+        return 'bg-white text-[#181c18] border-neutral-300';
     }
   };
 
   return (
-    <div className="space-y-6 animate-fadeIn">
-      
-      {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div className="space-y-6">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-neutral-200">
         <div>
-          <span className="text-xs uppercase tracking-widest font-bold text-[#8C7754]">Customer Operations</span>
-          <h1 className="font-serif text-3xl font-bold text-[#1E3A27]">Order Management</h1>
-          <p className="text-xs text-stone-600 mt-0.5">
-            Review incoming orders, process live harvests, and update status as <strong>Order Picked</strong> or <strong>Denied</strong>.
+          <span className="text-[11px] uppercase tracking-[0.22em] font-bold text-[#3e8914]">
+            Customer Operations
+          </span>
+          <h1 className="font-serif text-3xl font-bold text-[#181c18] mt-1">
+            Order Management
+          </h1>
+          <p className="text-xs text-neutral-600 mt-1">
+            Review incoming orders, process fresh harvests, and update status as <strong>Order Picked</strong> or <strong>Denied</strong>.
           </p>
         </div>
 
-        {/* Search Input */}
         <div className="relative w-full md:w-80">
-          <Search className="w-4 h-4 absolute left-3.5 top-2.5 text-stone-400" />
+          <Search className="w-4 h-4 absolute left-3 top-2.5 text-[#3e8914]" />
           <input
             type="text"
             placeholder="Search by ID, name, city, phone..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 text-xs bg-white rounded-full border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#366D44]"
+            className="w-full pl-9 pr-4 py-2 text-xs bg-white border border-neutral-300 text-[#181c18] focus:outline-none focus:border-[#3e8914]"
           />
         </div>
       </div>
 
-      {/* Filter Status Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-stone-300">
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-2 border-b border-neutral-200">
         {STATUSES.map((status) => (
           <button
             key={status}
             onClick={() => setStatusFilter(status)}
-            className={`px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${
+            className={`px-4 py-2 text-[11px] uppercase tracking-wider font-semibold whitespace-nowrap border transition ${
               statusFilter === status
-                ? 'bg-[#1E3A27] text-white shadow'
-                : 'bg-[#EFEAD8] hover:bg-[#E4DDCA] text-[#2B332C]'
+                ? 'bg-[#181c18] text-white border-[#181c18]'
+                : 'bg-white text-[#181c18] border-neutral-300 hover:bg-neutral-100'
             }`}
           >
             {status} {status === 'All' ? `(${orders.length})` : ''}
@@ -72,45 +72,42 @@ export default function OrdersView({
         ))}
       </div>
 
-      {/* Orders Table Container */}
-      <div className="bg-[#EFEAD8] rounded-3xl p-6 border border-[#E2DCB9] shadow-xs">
+      <div className="bg-white border border-neutral-200">
         {loading ? (
-          <div className="py-12 text-center text-xs text-stone-500 animate-pulse">
+          <div className="py-12 text-center text-xs text-neutral-500 uppercase tracking-widest">
             Loading customer orders...
           </div>
         ) : orders.length === 0 ? (
           <div className="text-center py-16">
-            <ShoppingCart className="w-12 h-12 text-stone-300 mx-auto mb-2" />
-            <h3 className="font-serif text-lg font-bold text-[#1E3A27]">No Orders Found</h3>
-            <p className="text-xs text-stone-500 mt-1">No customer orders matching the current filter criteria.</p>
+            <ShoppingCart className="w-10 h-10 text-[#3e8914] mx-auto mb-3" />
+            <h3 className="font-serif text-lg font-bold text-[#181c18]">No Orders Found</h3>
+            <p className="text-xs text-neutral-500 mt-1">No customer orders match the current filter criteria.</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-stone-300 text-stone-600 font-bold uppercase tracking-wider text-[10px]">
-                  <th className="pb-3">Order Number</th>
-                  <th className="pb-3">Customer & Delivery</th>
-                  <th className="pb-3">Items</th>
-                  <th className="pb-3">Amount</th>
-                  <th className="pb-3">Current Status</th>
-                  <th className="pb-3 text-center">Update Order Status</th>
-                  <th className="pb-3 text-right">Details</th>
+                <tr className="bg-neutral-50 border-b border-neutral-200 text-neutral-600 font-bold uppercase tracking-[0.14em] text-[10px]">
+                  <th className="py-3.5 px-4">Order Number</th>
+                  <th className="py-3.5 px-4">Customer & Delivery</th>
+                  <th className="py-3.5 px-4">Items</th>
+                  <th className="py-3.5 px-4">Amount</th>
+                  <th className="py-3.5 px-4">Status</th>
+                  <th className="py-3.5 px-4 text-center">Update Status</th>
+                  <th className="py-3.5 px-4 text-right">Details</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-200/80">
+              <tbody className="divide-y divide-neutral-200">
                 {orders.map((order) => (
-                  <tr key={order.id} className="hover:bg-white/40 transition">
-                    
-                    {/* Order Number & Date */}
-                    <td className="py-4 align-top">
+                  <tr key={order.id} className="hover:bg-neutral-50 transition">
+                    <td className="py-4 px-4 align-top">
                       <button
                         onClick={() => onViewOrder(order)}
-                        className="font-bold text-[#1E3A27] hover:text-[#366D44] hover:underline block text-xs"
+                        className="font-bold text-[#181c18] hover:text-[#3e8914] hover:underline block text-xs"
                       >
                         {order.orderNumber}
                       </button>
-                      <span className="text-[10px] text-stone-500 block mt-0.5">
+                      <span className="text-[10px] text-neutral-500 block mt-0.5">
                         {new Date(order.createdAt).toLocaleDateString(undefined, {
                           month: 'short',
                           day: 'numeric',
@@ -118,83 +115,64 @@ export default function OrdersView({
                           minute: '2-digit'
                         })}
                       </span>
-                      <span className="text-[10px] text-stone-500 bg-white/70 px-2 py-0.5 rounded-full inline-block mt-1">
+                      <span className="text-[10px] text-[#181c18] bg-neutral-100 border border-neutral-200 px-2 py-0.5 inline-block mt-1">
                         {order.paymentMethod}
                       </span>
                     </td>
 
-                    {/* Customer Info */}
-                    <td className="py-4 align-top">
-                      <div className="font-bold text-[#1E3A27]">{order.customerName}</div>
-                      <div className="text-[11px] text-stone-600">{order.customerPhone}</div>
-                      <div className="text-[10px] text-stone-500 line-clamp-1 max-w-xs mt-0.5">
+                    <td className="py-4 px-4 align-top">
+                      <div className="font-bold text-[#181c18]">{order.customerName}</div>
+                      <div className="text-[11px] text-neutral-600">{order.customerPhone}</div>
+                      <div className="text-[10px] text-neutral-500 line-clamp-1 max-w-xs mt-0.5">
                         {order.shippingAddress}, {order.city}
                       </div>
                     </td>
 
-                    {/* Items */}
-                    <td className="py-4 align-top">
+                    <td className="py-4 px-4 align-top">
                       <div className="space-y-1 max-w-xs">
                         {order.items?.map((item, idx) => (
-                          <div key={idx} className="flex items-center gap-1.5 text-[11px] text-stone-700">
-                            <span className="font-semibold text-emerald-800">{item.quantity}x</span>
+                          <div key={idx} className="flex items-center gap-1.5 text-[11px] text-neutral-700">
+                            <span className="font-bold text-[#3e8914]">{item.quantity}x</span>
                             <span className="line-clamp-1">{item.productName}</span>
                           </div>
                         ))}
                       </div>
                     </td>
 
-                    {/* Total Amount */}
-                    <td className="py-4 align-top font-serif font-bold text-sm text-[#1E3A27]">
-                      ${order.totalAmount?.toFixed(2)}
+                    <td className="py-4 px-4 align-top font-serif font-bold text-sm text-[#181c18]">
+                      ₹{order.totalAmount?.toFixed(2)}
                     </td>
 
-                    {/* Status Badge */}
-                    <td className="py-4 align-top">
-                      <span className={`inline-block px-3 py-1 rounded-full text-[11px] font-bold border ${getStatusBadge(order.status)}`}>
-                        {order.status === 'Order Picked' ? '📦 Order Picked' : order.status}
+                    <td className="py-4 px-4 align-top">
+                      <span className={`inline-block px-2.5 py-1 text-[10px] uppercase tracking-wider font-bold border ${getStatusBadge(order.status)}`}>
+                        {order.status}
                       </span>
                     </td>
 
-                    {/* Fast Status Change Actions */}
-                    <td className="py-4 align-top text-center">
+                    <td className="py-4 px-4 align-top text-center">
                       <div className="flex flex-wrap items-center justify-center gap-1.5">
-                        
-                        {/* Order Picked Action */}
                         <button
                           onClick={() => onUpdateStatus(order.id, 'Order Picked')}
                           disabled={order.status === 'Order Picked'}
-                          className={`px-3 py-1.5 rounded-full text-[11px] font-bold transition flex items-center gap-1 shadow-xs ${
-                            order.status === 'Order Picked'
-                              ? 'bg-blue-200 text-blue-900 opacity-60 cursor-not-allowed'
-                              : 'bg-blue-700 hover:bg-blue-800 text-white'
-                          }`}
-                          title="Mark order as picked and dispatched"
+                          className="px-2.5 py-1.5 bg-[#3e8914] hover:bg-[#181c18] disabled:opacity-35 text-white text-[10px] uppercase tracking-wider font-bold transition flex items-center gap-1"
                         >
                           <Truck className="w-3 h-3" />
-                          <span>Order Picked</span>
+                          <span>Pick</span>
                         </button>
 
-                        {/* Denied Action */}
                         <button
                           onClick={() => onUpdateStatus(order.id, 'Denied')}
                           disabled={order.status === 'Denied'}
-                          className={`px-3 py-1.5 rounded-full text-[11px] font-bold transition flex items-center gap-1 shadow-xs ${
-                            order.status === 'Denied'
-                              ? 'bg-rose-200 text-rose-900 opacity-60 cursor-not-allowed'
-                              : 'bg-rose-700 hover:bg-rose-800 text-white'
-                          }`}
-                          title="Deny / Cancel order"
+                          className="px-2.5 py-1.5 border border-neutral-300 bg-white hover:bg-[#181c18] hover:text-white disabled:opacity-35 text-[#181c18] text-[10px] uppercase tracking-wider font-bold transition flex items-center gap-1"
                         >
                           <XCircle className="w-3 h-3" />
-                          <span>Denied</span>
+                          <span>Deny</span>
                         </button>
 
-                        {/* More Status Switcher Dropdown */}
                         <select
                           value={order.status}
                           onChange={(e) => onUpdateStatus(order.id, e.target.value)}
-                          className="bg-white text-[11px] font-semibold text-stone-700 border border-stone-300 rounded-full px-2 py-1 focus:outline-none"
+                          className="bg-white text-[11px] font-semibold text-[#181c18] border border-neutral-300 px-2 py-1 focus:outline-none focus:border-[#3e8914]"
                         >
                           <option value="Pending">Pending</option>
                           <option value="Processing">Processing</option>
@@ -205,26 +183,24 @@ export default function OrdersView({
                       </div>
                     </td>
 
-                    {/* View Details & Delete */}
-                    <td className="py-4 align-top text-right">
+                    <td className="py-4 px-4 align-top text-right">
                       <div className="flex items-center justify-end gap-1">
                         <button
                           onClick={() => onViewOrder(order)}
-                          className="p-1.5 rounded-lg bg-white hover:bg-stone-100 text-stone-700 transition"
+                          className="p-2 border border-neutral-300 bg-white hover:bg-[#181c18] text-[#181c18] hover:text-white transition"
                           title="View Full Invoice"
                         >
-                          <Eye className="w-4 h-4" />
+                          <Eye className="w-3.5 h-3.5" />
                         </button>
                         <button
                           onClick={() => onDeleteOrder(order.id)}
-                          className="p-1.5 rounded-lg bg-white hover:bg-red-50 text-stone-400 hover:text-red-600 transition"
+                          className="p-2 border border-neutral-300 bg-white hover:bg-[#181c18] text-neutral-500 hover:text-white transition"
                           title="Delete Order"
                         >
-                          <Trash2 className="w-4 h-4" />
+                          <Trash2 className="w-3.5 h-3.5" />
                         </button>
                       </div>
                     </td>
-
                   </tr>
                 ))}
               </tbody>
@@ -232,7 +208,6 @@ export default function OrdersView({
           </div>
         )}
       </div>
-
     </div>
   );
 }

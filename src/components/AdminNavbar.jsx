@@ -1,79 +1,68 @@
 import React from 'react';
-import { Leaf, LayoutDashboard, Package, ShoppingCart, ExternalLink, RefreshCw } from 'lucide-react';
+import { LayoutDashboard, Package, ShoppingCart, Layers, BookOpen, Settings, ExternalLink, RefreshCw } from 'lucide-react';
+import logoIcon from '../assets/logo-icon.png';
+import logoWordmark from '../assets/logo-wordmark.png';
 
-export default function AdminNavbar({ activeTab, setActiveTab, onRefresh, stats }) {
+export default function AdminNavbar({ activeTab, setActiveTab, onRefresh, stats, categoriesCount = 0, prioritizedCount = 0 }) {
+  const navItems = [
+    { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { id: 'categories', label: 'Categories', icon: Layers, badge: `${prioritizedCount}/${categoriesCount}` },
+    { id: 'products', label: 'Products', icon: Package },
+    { id: 'insights', label: 'Insights', icon: BookOpen },
+    { id: 'settings', label: 'Delivery', icon: Settings },
+    { id: 'orders', label: 'Orders', icon: ShoppingCart, alert: stats?.statusCounts?.Pending || 0 }
+  ];
+
   return (
-    <header className="bg-[#1E3A27] text-white border-b border-[#2B5737] sticky top-0 z-30 shadow-md">
+    <header className="bg-[#181c18]/95 backdrop-blur-md text-white border-b border-white/15 sticky top-0 z-30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          
-          {/* Logo */}
+        <div className="flex items-center justify-between h-16">
           <div className="flex items-center gap-6">
-            <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-full bg-[#A3D977] text-[#1E3A27] flex items-center justify-center font-bold shadow-md">
-                <Leaf className="w-5 h-5 fill-current" />
-              </div>
-              <div>
-                <span className="font-serif text-xl font-bold tracking-tight text-white block leading-tight">
-                  Natrulir <span className="text-[#A3D977] italic font-normal">Admin</span>
-                </span>
-                <span className="text-[10px] text-stone-300 uppercase tracking-widest font-semibold">
-                  Microgreens Management Hub
-                </span>
-              </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <img src={logoIcon} alt="Natrulir emblem" className="h-8 w-8 object-contain" />
+              <img src={logoWordmark} alt="Natrulir" className="h-5 w-auto object-contain" />
+              <span className="text-[10px] uppercase tracking-[0.2em] text-white/60 border-l border-white/20 pl-2 ml-1 font-semibold">
+                Admin
+              </span>
             </div>
 
-            {/* Navigation Tabs */}
-            <nav className="hidden md:flex items-center gap-2 ml-4">
-              <button
-                onClick={() => setActiveTab('dashboard')}
-                className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition ${
-                  activeTab === 'dashboard'
-                    ? 'bg-[#A3D977] text-[#1E3A27] shadow'
-                    : 'text-stone-300 hover:bg-white/10 hover:text-white'
-                }`}
-              >
-                <LayoutDashboard className="w-4 h-4" />
-                <span>Dashboard</span>
-              </button>
-
-              <button
-                onClick={() => setActiveTab('orders')}
-                className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition relative ${
-                  activeTab === 'orders'
-                    ? 'bg-[#A3D977] text-[#1E3A27] shadow'
-                    : 'text-stone-300 hover:bg-white/10 hover:text-white'
-                }`}
-              >
-                <ShoppingCart className="w-4 h-4" />
-                <span>Customer Orders</span>
-                {stats?.statusCounts?.Pending > 0 && (
-                  <span className="bg-[#C86446] text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">
-                    {stats.statusCounts.Pending}
-                  </span>
-                )}
-              </button>
-
-              <button
-                onClick={() => setActiveTab('products')}
-                className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition ${
-                  activeTab === 'products'
-                    ? 'bg-[#A3D977] text-[#1E3A27] shadow'
-                    : 'text-stone-300 hover:bg-white/10 hover:text-white'
-                }`}
-              >
-                <Package className="w-4 h-4" />
-                <span>Products & Stock</span>
-              </button>
+            <nav className="hidden md:flex items-center gap-1 ml-2">
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                const isActive = activeTab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => setActiveTab(item.id)}
+                    className={`flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium transition-colors ${
+                      isActive
+                        ? 'bg-white/15 text-white'
+                        : 'text-white/80 hover:bg-white/10 hover:text-white'
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5 text-[#a5dc44]" />
+                    <span>{item.label}</span>
+                    {item.badge && (
+                      <span className="text-[10px] px-1.5 py-0.5 font-bold bg-white/15 text-white">
+                        {item.badge}
+                      </span>
+                    )}
+                    {item.alert > 0 && (
+                      <span className="bg-[#3e8914] text-white text-[10px] font-bold px-1.5 py-0.5">
+                        {item.alert}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
             </nav>
           </div>
 
-          {/* Right Actions: Refresh & Customer Storefront Link */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <button
               onClick={onRefresh}
-              className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-stone-200 transition"
-              title="Refresh Data"
+              className="p-2 border border-white/25 bg-black/20 hover:bg-white/15 text-white transition"
+              title="Refresh Live Data"
             >
               <RefreshCw className="w-4 h-4" />
             </button>
@@ -82,35 +71,29 @@ export default function AdminNavbar({ activeTab, setActiveTab, onRefresh, stats 
               href="http://localhost:5173"
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#EFEAD8] hover:bg-white text-[#1E3A27] text-xs font-semibold shadow transition"
+              className="flex items-center gap-2 px-4 py-2 bg-white hover:bg-neutral-100 text-[#181c18] text-xs font-semibold transition"
             >
-              <span>View Customer Store</span>
-              <ExternalLink className="w-3.5 h-3.5" />
+              <span>View Storefront</span>
+              <ExternalLink className="w-3.5 h-3.5 text-[#3e8914]" />
             </a>
           </div>
-
         </div>
 
-        {/* Mobile Nav Tabs */}
-        <div className="flex md:hidden items-center justify-around pb-3 border-t border-white/10 pt-2 text-xs">
-          <button
-            onClick={() => setActiveTab('dashboard')}
-            className={`px-3 py-1.5 rounded-full ${activeTab === 'dashboard' ? 'bg-[#A3D977] text-[#1E3A27] font-bold' : 'text-stone-300'}`}
-          >
-            Dashboard
-          </button>
-          <button
-            onClick={() => setActiveTab('orders')}
-            className={`px-3 py-1.5 rounded-full ${activeTab === 'orders' ? 'bg-[#A3D977] text-[#1E3A27] font-bold' : 'text-stone-300'}`}
-          >
-            Orders ({stats?.statusCounts?.Pending || 0})
-          </button>
-          <button
-            onClick={() => setActiveTab('products')}
-            className={`px-3 py-1.5 rounded-full ${activeTab === 'products' ? 'bg-[#A3D977] text-[#1E3A27] font-bold' : 'text-stone-300'}`}
-          >
-            Products
-          </button>
+        <div className="flex md:hidden items-center justify-between pb-3 border-t border-white/15 pt-2 gap-1 overflow-x-auto">
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => setActiveTab(item.id)}
+              className={`px-3 py-1.5 text-[11px] uppercase tracking-wider font-semibold whitespace-nowrap border ${
+                activeTab === item.id
+                  ? 'bg-white text-[#181c18] border-white'
+                  : 'bg-white/10 text-white border-white/20'
+              }`}
+            >
+              {item.label}
+              {item.alert > 0 ? ` (${item.alert})` : ''}
+            </button>
+          ))}
         </div>
       </div>
     </header>

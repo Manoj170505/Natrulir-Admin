@@ -84,3 +84,122 @@ export const deleteAdminOrder = async (orderId) => {
   if (!res.ok) throw new Error('Failed to delete order');
   return await res.json();
 };
+
+export const getAdminCategories = async () => {
+  const res = await fetch(`${API_BASE_URL}/categories`);
+  if (!res.ok) throw new Error('Failed to fetch categories');
+  const data = await res.json();
+  return data.data || [];
+};
+
+export const createAdminCategory = async (categoryData) => {
+  const res = await fetch(`${API_BASE_URL}/categories`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(categoryData)
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ message: 'Failed to create category' }));
+    throw new Error(err.message || 'Failed to create category');
+  }
+  return await res.json();
+};
+
+export const updateAdminCategory = async (id, categoryData) => {
+  const res = await fetch(`${API_BASE_URL}/categories/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(categoryData)
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ message: 'Failed to update category' }));
+    throw new Error(err.message || 'Failed to update category');
+  }
+  return await res.json();
+};
+
+export const updateAdminCategoryPriority = async (id, payload) => {
+  const res = await fetch(`${API_BASE_URL}/categories/${id}/priority`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ message: 'Failed to update category priority' }));
+    throw new Error(err.message || 'Failed to update category priority');
+  }
+  return await res.json();
+};
+
+export const deleteAdminCategory = async (id) => {
+  const res = await fetch(`${API_BASE_URL}/categories/${id}`, {
+    method: 'DELETE'
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ message: 'Failed to delete category' }));
+    throw new Error(err.message || 'Failed to delete category');
+  }
+  return await res.json();
+};
+
+export const getAdminInsights = async (type = 'All') => {
+  const query = type && type !== 'All' ? `?type=${encodeURIComponent(type)}` : '';
+  const res = await fetch(`${API_BASE_URL}/insights${query}`);
+  if (!res.ok) throw new Error('Failed to fetch insights');
+  const data = await res.json();
+  return data.data || [];
+};
+
+export const createAdminInsight = async (insightData) => {
+  const res = await fetch(`${API_BASE_URL}/insights`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(insightData)
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ message: 'Failed to create insight' }));
+    throw new Error(err.message || 'Failed to create insight');
+  }
+  return await res.json();
+};
+
+export const updateAdminInsight = async (id, insightData) => {
+  const res = await fetch(`${API_BASE_URL}/insights/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(insightData)
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ message: 'Failed to update insight' }));
+    throw new Error(err.message || 'Failed to update insight');
+  }
+  return await res.json();
+};
+
+export const deleteAdminInsight = async (id) => {
+  const res = await fetch(`${API_BASE_URL}/insights/${id}`, {
+    method: 'DELETE'
+  });
+  if (!res.ok) throw new Error('Failed to delete insight');
+  return await res.json();
+};
+
+export const getAdminSettings = async () => {
+  const res = await fetch(`${API_BASE_URL}/settings`);
+  if (!res.ok) throw new Error('Failed to fetch store settings');
+  const data = await res.json();
+  return data.data;
+};
+
+export const updateAdminSettings = async (settingsData) => {
+  const res = await fetch(`${API_BASE_URL}/settings`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(settingsData)
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ message: 'Failed to update settings' }));
+    throw new Error(err.message || 'Failed to update settings');
+  }
+  return await res.json();
+};
